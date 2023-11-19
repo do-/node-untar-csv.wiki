@@ -27,6 +27,8 @@ for await (const {id, name} of reader) {
 ```
 
 # Options
+Most options are effectively passed to [CSVReader](https://github.com/do-/node-csv-events/wiki/CSVReader), see there for details.
+
 |Name|Default value|Description|
 |-|-|-|
 |`test`| `({name}) => true` |tar entry filter, structure described at [tar-stream](https://github.com/mafintosh/tar-stream)|
