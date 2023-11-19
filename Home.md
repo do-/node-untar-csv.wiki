@@ -29,7 +29,7 @@ for await (const {id, name} of reader) {
 # Options
 |Name|Default value|Description|
 |-|-|-|
-|`test`| `_ => true` |tar entry filter, see [tar-stream](https://github.com/mafintosh/tar-stream)|
+|`test`| `({name}) => true` |tar entry filter, structure described at [tar-stream](https://github.com/mafintosh/tar-stream)|
 |`columns`| |Array of column definitions|
 |`delimiter`|`','`|Column delimiter|
 |`skip`|`0`|Number of header lines to ignore|
