@@ -16,7 +16,7 @@ const reader = TarCsvReader ({
 //  delimiter: ',',
 //  skip: 0,           // header lines
 //  fileNumField: '#', // how to name the file # property
-//  rowNumField: '#',  // how to name the line # property
+//  rowNumField: '##',  // how to name the line # property
 //  empty: null,
     columns: ['id', 'name'],
 })
