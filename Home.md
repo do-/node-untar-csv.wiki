@@ -16,14 +16,7 @@ const reader = TarCsvReader ({
 //  delimiter: ',',
 //  skip: 0,           // header lines
 //  empty: null,
-    columns: [
-      'id',            // 1st column: read as `id`, unquote
-      null,            // 2nd column: to ignore
-      {
-        name: 'name',  // 3rd column: read as `name`
-//      raw: true      // if you prefer to leave it quoted
-      }, 
-    ]
+    columns: ['id', 'name'],
 })
 
 fs.createReadStream ('lots-of-data.tar.gz').pipe (zlib.createGunzip ()).pipe (reader)
@@ -32,3 +25,12 @@ for await (const {id, name} of reader) {
 // do something with `id` and `name` 
 }
 ```
+
+# Options
+|Name|Default value|Description|
+|-|-|-|
+|`test`| `_ => true` |tar entry filter, see [tar-stream](https://github.com/mafintosh/tar-stream)|
+|`columns`| |Array of column definitions|
+|`delimiter`|`','`|Column delimiter|
+|`skip`|`0`|Number of header lines to ignore|
+|`empty`|`null`|The `value` corresponding to zero length cell content|
