@@ -43,9 +43,14 @@ Most options are effectively passed to [CSVReader](https://github.com/do-/node-c
 |Name|Default value|Description|
 |-|-|-|
 |`test`| `({name}) => true` |tar entry filter, structure described at [tar-stream](https://github.com/mafintosh/tar-stream)|
-|`columns`| |Array of column definitions|
 |`delimiter`|`','`|Column delimiter|
 |`skip`|`0`|Number of header lines to ignore|
 |`fileNumField` | `null` | The name of the file # property (null for no numbering)
 |`rowNumField` | `null` | The name of the line # property (null for no numbering)
 |`empty`|`null`|The `value` corresponding to zero length cell content|
+|`recordClass`|`Object`|May be set as `Array`|
+|`columnClass`|[CSVColumn](https://github.com/do-/node-csv-events/wiki/CSVColumn)||
+|`mask`|`0`|Unless `0` with `header` set, only `mask`ed columns will be read|
+|`maxColumns`|`16384`|Maximum # of columns in the `header` (to prevent a memory overflow)|
+|`header`|`0`|Number of lines to gather `columns` definition|
+|`columns`| |Array of explicit column definitions (mutually exclusive with the `header` option)|
