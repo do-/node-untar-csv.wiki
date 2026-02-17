@@ -18,7 +18,16 @@ const reader = TarCsvReader ({
 //  fileNumField: '#', // how to name the file # property
 //  rowNumField: '##',  // how to name the line # property
 //  empty: null,
+
+//  recordClass: Array   // to get [id, name] instead of {id, name}
+//  columnClass: class extends CSVColumn {...}
+
     columns: ['id', 'name'],
+
+//  header: 2,         // to read `columns` from first two CSV lines 
+//  mask: 0b101,       // only the 1st and 3rd column will be read
+//  maxColumns: 16384, // leak protection: 16384 is the Excel limit
+
 })
 
 fs.createReadStream ('lots-of-data.tar.gz').pipe (zlib.createGunzip ()).pipe (reader)
