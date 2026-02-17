@@ -53,5 +53,5 @@ Most options are effectively passed to [CSVReader](https://github.com/do-/node-c
 |`maxColumns`|`16384`|Maximum # of columns in the `header` (to prevent a memory overflow)|
 |`recordClass`|`Object`|May be set as `Array`|
 |`rowNumField` | `null` | The name of the line # property (null for no numbering)
-|`skip`|`0`|Number of header lines to ignore|
+|`skip`|`0`|Number of top lines to ignore (prior to `header`)|
 |`test`| `({name}) => true` |tar entry filter, structure described at [tar-stream](https://github.com/mafintosh/tar-stream)|
