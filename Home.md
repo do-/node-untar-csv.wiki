@@ -12,6 +12,7 @@ const zlib = require ('zlib')
 const {TarCsvReader} = require ('untar-csv')
 
 const reader = TarCsvReader ({
+
 //  test: entry => entry.name.endsWith ('.csv'),
 //  delimiter: ',',
 //  skip: 0,             // header lines
