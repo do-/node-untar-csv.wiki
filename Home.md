@@ -12,11 +12,11 @@ const zlib = require ('zlib')
 const {TarCsvReader} = require ('untar-csv')
 
 const reader = TarCsvReader ({
-//  test: entry => entry.name.indexOf ('.csv') > -1,
+//  test: entry => entry.name.endsWith ('.csv'),
 //  delimiter: ',',
-//  skip: 0,           // header lines
-//  fileNumField: '#', // how to name the file # property
-//  rowNumField: '##',  // how to name the line # property
+//  skip: 0,             // header lines
+//  fileNumField: '#',   // how to name the file # property
+//  rowNumField: '##',   // how to name the line # property
 //  empty: null,
 
 //  recordClass: Array   // to get [id, name] instead of {id, name}
@@ -24,9 +24,9 @@ const reader = TarCsvReader ({
 
     columns: ['id', 'name'],
 
-//  header: 2,         // to read `columns` from first two CSV lines 
-//  mask: 0b101,       // only the 1st and 3rd column will be read
-//  maxColumns: 16384, // leak protection: 16384 is the Excel limit
+//  header: 2,            // to read `columns` from first two CSV lines 
+//  mask: 0b101,          // only the 1st and 3rd column will be read
+//  maxColumns: 16384,    // leak protection: 16384 is the Excel limit
 
 })
 
